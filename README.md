@@ -1,13 +1,13 @@
 # Gitliberty – La kodo apartenas al la homaro
 
 > **100% Libera, Senpaga kaj Nemerkata Git-Forĝejo**  
-> Subtenata de [RevLibertaire](https://unionlibertaireanarchiste.org) kaj la Union Libertaire Anarchiste.
+> Subtenata de [RevLibertaire](https://unionlibertaireanarchiste.org) kaj la [Union Libertaire Anarchiste](https://unionlibertaireanarchiste.org).
 
 ---
 
 ## 1. Kio estas Gitliberty?
 
-**Gitliberty** estas etika kaj sendependa git-platformo dediĉita al libera programaro (FLOSS).
+**Gitliberty** estas etika kaj sendependa git-platformo dediĉita al libera programaro (FLOSS), kreita kaj subtenata de la kolektivo **RevLibertaire** kaj la **Union Libertaire Anarchiste**.
 
 Ni firme kredas, ke la fontkodo kaj la cifereca scio estas **komunaj havaĵoj de la tuta homaro**. Ni tial rifuzas la komercigon, la reklamojn kaj la ekspluaton de programistoj fare de kapitalismaj platformoj.
 
