@@ -5,10 +5,6 @@
   <h1>RevLibertaire • Gitliberty</h1>
   <p><strong>La kodo apartenas al la homaro</strong></p>
   <p><em>100% Libera, Senpaga kaj Nemerkata Git-Forĝejo</em></p>
-  <p>
-    Subtenata de <a href="https://unionlibertaireanarchiste.org"><strong>RevLibertaire</strong></a> kaj la <a href="https://unionlibertaireanarchiste.org"><strong>Union Libertaire Anarchiste</strong></a>
-  </p>
-</div>
 
 ---
 
