@@ -2,7 +2,7 @@
   <a href="https://unionlibertaireanarchiste.org" target="_blank">
     <img src="logo.svg" alt="Gitliberty Logo" width="150" height="150">
   </a>
-  <h1>RevLibertaire • Gitliberty</h1>
+  <h1> Gitliberty</h1>
   <p><strong>La kodo apartenas al la homaro</strong></p>
   <p><em>100% Libera, Senpaga kaj Nemerkata Git-Forĝejo</em></p>
 
