@@ -42,7 +42,7 @@ Pour le moment, les contributions se font par propositions documentées dans les
 
 ## Important — statut et financement
 
-Le collectif peut exister comme association de fait en France, mais cette forme ne possède pas de personnalité juridique et ne peut pas, en son nom propre, recevoir de dons, percevoir de subventions publiques, posséder du matériel ou signer des contrats. Voir la fiche officielle : https://associations.gouv.fr/lassociation-de-fait-non-declaree
+Le collectif peut exister comme association de fait en France, mais cette forme ne possède pas de personnalité juridique et ne peut pas, en son nom propre, recevoir de dons, percevoir de subventions publiques, posséder du matériel ou signer des contrats. Voir la fiche officielle 
 
 Aucun financement n'est acquis. Aucune candidature n'a été déposée. Les appels à projets doivent être vérifiés individuellement avant toute candidature.
 
