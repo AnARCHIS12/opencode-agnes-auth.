@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="IA Commune : projet européen de mutualisation de capacités de calcul pour des modèles de langage libres dédiés au développement logiciel.">
+  <meta name="theme-color" content="#1a1511">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <title>IA Commune — mutualiser le calcul, reprendre la maîtrise</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#accueil"><img src="logo.svg" alt="Logo IA Commune" width="36" height="36"><span>IA Commune</span></a>
+  <nav><a href="#vision">Vision</a><a href="#fonctionnement">Fonctionnement</a><a href="#feuille-de-route">Feuille de route</a><a href="#financement">Financement</a><a href="#participer">Participer</a><a class="nav-cta" href="#participer">Contribuer</a></nav>
+</header>
+<main>
+<section class="hero" id="accueil">
+  <div class="eyebrow">PROJET OUVERT · EUROPE · LOGICIEL LIBRE</div>
+  <h1>Le calcul IA doit pouvoir être <em>mis en commun.</em></h1>
+  <p class="lead">Construire une infrastructure fédérée, indépendante et autogérée pour rendre les modèles de langage de programmation accessibles aux développeurs, associations et collectifs.</p>
+  <div class="actions"><a class="button primary" href="#participer">Rejoindre la réflexion</a><a class="button secondary" href="docs/manifeste.html">Lire le manifeste</a></div>
+  <div class="hero-note"><span class="dot"></span> Projet en phase de conception — aucune infrastructure de production n'est encore disponible.</div>
+</section>
+<section class="stats" aria-label="Engagements">
+  <div><strong>100 %</strong><span>logiciels libres visés</span></div>
+  <div><strong>Fédéré</strong><span>des nœuds indépendants</span></div>
+  <div><strong>Code</strong><span>priorité aux usages logiciels</span></div>
+  <div><strong>Collectif</strong><span>autogestion partagée</span></div>
+</section>
+<section class="section" id="vision">
+  <div class="section-kicker">01 — LE CONSTAT</div>
+  <h2>Ne plus dépendre uniquement des plateformes commerciales.</h2>
+  <div class="two-col">
+    <p>Les capacités de calcul nécessaires aux grands modèles sont concentrées entre les mains d'un petit nombre d'acteurs. Les abonnements et tarifs à l'usage peuvent exclure les petites associations, les développeurs indépendants et les projets d'intérêt collectif.</p>
+    <p>IA Commune veut expérimenter une autre voie : réunir des capacités de calcul indépendantes, documenter les coûts, répartir équitablement les ressources et permettre à chacun de choisir les modèles réellement adaptés à ses besoins.</p>
+  </div>
+  <div class="callout"><strong>Un projet consacré aux LLM.</strong> Les premiers usages concernent l'assistance au code, la compréhension de bases de code, les tests, la documentation, les scripts et l'administration système. La génération d'images n'est pas dans le périmètre.</div>
+</section>
+<section class="section dark" id="fonctionnement">
+  <div class="section-kicker">02 — L'ARCHITECTURE</div>
+  <h2>Une fédération de machines, une interface commune.</h2>
+  <p class="section-intro">Chaque hébergeur conserve la maîtrise de son matériel. Une couche logicielle commune annonce les capacités disponibles, applique les règles collectives et route les requêtes vers les nœuds adaptés.</p>
+  <div class="architecture">
+    <div class="arch-box"><span>UTILISATEURS & OUTILS</span><strong>OpenCode · IDE · API</strong><small>Clés d'accès, quotas et choix du modèle</small></div>
+    <div class="arrow">↓</div>
+    <div class="arch-box accent"><span>PASSERELLE FÉDÉRÉE</span><strong>API compatible OpenAI</strong><small>Routage · authentification · mesure · limites</small></div>
+    <div class="arrow">↓</div>
+    <div class="nodes">
+      <div class="node"><span>NOEUD A</span><strong>Association</strong><small>GPU · vLLM / llama.cpp</small></div>
+      <div class="node"><span>NOEUD B</span><strong>Hébergeur indépendant</strong><small>GPU · moteur d'inférence</small></div>
+      <div class="node"><span>NOEUD C</span><strong>Contributeur</strong><small>Machine volontaire</small></div>
+    </div>
+  </div>
+  <p class="small-muted">Schéma conceptuel. Les composants et protocoles seront sélectionnés après un prototype et une évaluation de sécurité. Les licences des poids de chaque modèle seront vérifiées séparément.</p>
+</section>
+<section class="section" id="principes">
+  <div class="section-kicker">03 — NOS GARANTIES À CONSTRUIRE</div>
+  <h2>Des engagements vérifiables, pas des slogans.</h2>
+  <div class="cards">
+    <article><span class="card-no">A</span><h3>Autonomie des hébergeurs</h3><p>Chaque nœud peut rejoindre ou quitter le réseau selon des règles publiées, sans dépossession de son matériel.</p></article>
+    <article><span class="card-no">B</span><h3>Vie privée</h3><p>Pas d'entraînement sur les prompts par défaut. Minimisation des journaux, durée de conservation définie et documentation des flux.</p></article>
+    <article><span class="card-no">C</span><h3>Transparence</h3><p>Coûts, disponibilité, quotas, incidents, versions et critères de sélection des modèles documentés.</p></article>
+    <article><span class="card-no">D</span><h3>Accès équitable</h3><p>Gratuité ciblée pour les associations, contribution adaptée pour les autres, et priorité aux usages collectifs selon les capacités réelles.</p></article>
+    <article><span class="card-no">E</span><h3>Logiciels libres</h3><p>Code source auditable, documentation ouverte, formats interopérables et possibilité d'auto-hébergement.</p></article>
+    <article><span class="card-no">F</span><h3>Autogestion</h3><p>Règles de décision élaborées et révisées collectivement, prévention de la captation du projet et publication des décisions.</p></article>
+  </div>
+</section>
+<section class="section tinted" id="feuille-de-route">
+  <div class="section-kicker">04 — FEUILLE DE ROUTE</div>
+  <h2>Avancer par preuves, pas par promesses.</h2>
+  <div class="timeline">
+    <div data-step="0"><b>Étape 0</b><h3>Constituer le collectif</h3><p>Identifier les personnes, hébergeurs, besoins, contraintes juridiques et règles de décision.</p><span>Livrable : charte de travail et étude de besoins.</span></div>
+    <div data-step="1"><b>Étape 1</b><h3>Prototype logiciel</h3><p>Développer une passerelle API, un registre de nœuds et un premier mécanisme de routage sur des machines de test.</p><span>Livrable : démonstrateur reproductible.</span></div>
+    <div data-step="2"><b>Étape 2</b><h3>Pilote limité</h3><p>Tester quelques modèles de code, mesurer les coûts, la latence, la disponibilité, la sécurité et la qualité.</p><span>Livrable : rapport public et audit initial.</span></div>
+    <div data-step="3"><b>Étape 3</b><h3>Ouverture européenne</h3><p>Accueillir de nouveaux hébergeurs, établir les accords, publier les règles d'accès et stabiliser le financement.</p><span>Livrable : service pilote documenté.</span></div>
+  </div>
+</section>
+<section class="section" id="financement">
+  <div class="section-kicker">05 — FINANCEMENT</div>
+  <h2>Proposer un financement au projet.</h2>
+  <p class="section-intro">Le projet ne lance aucune collecte avant la mise en place d'un cadre juridique et administratif adapté. Mais il est possible de <strong>proposer</strong> un financement, un mécénat ou des moyens matériels, et la proposition sera étudiée en toute transparence.</p>
+  <div class="funding-grid">
+    <div class="funding-ways">
+      <div class="funding-card"><h3>Subventions et appels européens</h3><p>Un financeur public, une fondation ou un programme (type Horizon Europe) peut être proposé en indiquant l'appel concerné et le périmètre éligible. Chaque candidature est évaluée ligne par ligne, sans jamais maquiller l'objet du projet.</p></div>
+      <div class="funding-card"><h3>Mécénat technique ou matériel</h3><p>Machines, GPU, temps d'hébergement ou d'ingénierie apportés en nature, encadrés par des accords transparents publiés au collectif.</p></div>
+      <div class="funding-card"><h3>Dons et cotisations</h3><p>À recevoir uniquement par une structure juridique capable de les percevoir légalement (association déclarée, portage par un partenaire, ou autre structure adaptée).</p></div>
+    </div>
+    <div class="contact-panel"><h3>Faire une proposition</h3><p>Le dépôt public et ses discussions servent de point de coordination : décrivez le type de financement proposé, les conditions et les montants envisagés. La proposition sera discutée collectivement et les règles d'attribution publiées.</p><a class="button primary" href="docs/financement.html">Lire la stratégie de financement</a><p class="small-muted">Règles de transparence : publication des financeurs, montants, conditions et dépenses. Aucun montant ne doit être annoncé comme acquis avant notification officielle.</p></div>
+  </div>
+</section>
+<section class="section" id="participer">
+  <div class="section-kicker">06 — APPEL À CONTRIBUTIONS</div>
+  <h2>Le projet ne se construira pas seul.</h2>
+  <p class="section-intro">Nous cherchons des personnes et organisations prêtes à contribuer à l'étude et au prototype, sans présumer de leur engagement ni collecter de fonds avant la mise en place d'un cadre adapté.</p>
+  <div class="participate-grid">
+    <div><h3>Compétences recherchées</h3><ul><li>Développement backend et API</li><li>GPU, Linux et inférence LLM</li><li>Réseaux, sécurité et observabilité</li><li>Protection des données et droit associatif</li><li>Financement européen et gestion de projet</li><li>Hébergement associatif et matériel</li></ul></div>
+    <div class="contact-panel"><h3>Comment contribuer ?</h3><p>Le dépôt public et ses discussions seront le point de coordination initial. Les coordonnées de contact et les canaux collectifs seront ajoutés après validation par les premiers membres.</p><a class="button primary" href="docs/feuille-de-route.html">Consulter la feuille de route</a><a class="button tertiary" href="#financement">Proposer un financement</a><p class="small-muted">Aucun formulaire de don ni collecte financière n'est activé à ce stade.</p></div>
+  </div>
+</section>
+</main>
+<footer><div class="brand"><img src="logo.svg" alt="Logo IA Commune" width="36" height="36"><span>IA Commune</span></div><p>Un projet de commun numérique en construction. Nom de travail, identité et règles de décision à valider collectivement.</p><div class="footer-links"><a href="docs/manifeste.html">Manifeste</a><a href="docs/architecture.html">Architecture</a><a href="docs/financement.html">Financement</a><a href="docs/licence.html">Licence</a></div><small>© Collectif IA Commune — contenu sous CC BY-SA 4.0, code sous AGPL-3.0-or-later.</small></footer>
+</body></html>

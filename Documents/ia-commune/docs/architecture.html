@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a1511">
+  <title>Architecture cible — IA Commune</title>
+  <link rel="icon" href="../logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><img src="../logo.svg" alt="Logo IA Commune" width="36" height="36"><span>IA Commune</span></a>
+  <nav><a href="#objectifs">Objectif</a><a href="#composants">Composants</a><a href="#securite">Sécurité</a></nav>
+</header>
+<main class="docs-page">
+  <div class="docs-header">
+    <h1>Architecture cible — version 0.1</h1>
+    <div class="docs-date">VERSION 0.1 · DOCUMENT DE CADRAGE</div>
+  </div>
+  <nav class="docs-nav">
+    <a href="manifeste.html">Manifeste</a>
+    <a href="architecture.html" class="active">Architecture</a>
+    <a href="budget-pilote.html">Budget</a>
+    <a href="financement.html">Financement</a>
+    <a href="feuille-de-route.html">Feuille de route</a>
+    <a href="provenance-ia.html">Provenance IA</a>
+    <a href="licence.html">Licence</a>
+    <a href="licence-docs.html">Licence docs</a>
+  </nav>
+  <div class="docs-content">
+    <section id="objectifs">
+      <h2>Objectif</h2>
+      <p>Exposer une API commune pour des modèles de langage, en répartissant les requêtes vers plusieurs nœuds d'inférence exploités par des hébergeurs indépendants.</p>
+    </section>
+    <section id="composants">
+      <h2>Composants envisagés</h2>
+      <ul>
+        <li><strong>Passerelle API</strong> : authentification, compatibilité OpenAI, streaming, quotas, limites de débit et journalisation minimale.</li>
+        <li><strong>Registre des nœuds</strong> : capacités déclarées, modèles disponibles, état de santé, version logicielle, région et politiques locales.</li>
+        <li><strong>Planificateur</strong> : sélection d'un nœud selon le modèle, la capacité, la latence, les règles de résidence et la charge.</li>
+        <li><strong>Nœud d'inférence</strong> : moteur tel que vLLM, llama.cpp ou SGLang, selon le matériel et le modèle.</li>
+        <li><strong>Observabilité</strong> : métriques agrégées sans contenu des prompts, suivi des coûts énergétiques et financiers.</li>
+        <li><strong>Portail membre</strong> : création de compte, clés API, quotas, historique de consommation agrégé et documentation.</li>
+      </ul>
+    </section>
+    <section id="interoperabilite">
+      <h2>Principes d'interopérabilité</h2>
+      <ul>
+        <li>API compatible OpenAI comme interface initiale.</li>
+        <li>Prise en charge du streaming et des appels d'outils après validation de compatibilité.</li>
+        <li>Intégration ciblée avec OpenCode.</li>
+        <li>Formats et protocoles documentés ; possibilité de remplacer chaque composant.</li>
+      </ul>
+    </section>
+    <section id="securite">
+      <h2>Sécurité et confidentialité</h2>
+      <ul>
+        <li>TLS partout ; secrets hors dépôt.</li>
+        <li>Aucun prompt dans les journaux applicatifs par défaut.</li>
+        <li>Pas d'entraînement sur les prompts par défaut.</li>
+        <li>Politique de rétention publiée et configurable.</li>
+        <li>Isolation des nœuds, authentification mutuelle et contrôle des mises à jour.</li>
+        <li>Analyse des dépendances, SBOM, signatures et procédure de réponse aux incidents.</li>
+        <li>Possibilité pour un hébergeur de refuser un modèle ou une catégorie de requête.</li>
+        <li>Les données envoyées à un nœud sont traitées selon la politique de cet hébergeur : cette frontière doit être visible pour l'utilisateur.</li>
+      </ul>
+    </section>
+    <section id="questions">
+      <h2>Questions à résoudre avant le pilote</h2>
+      <ol>
+        <li>Faut-il router une conversation entière vers le même nœud pour préserver le cache et le contexte ?</li>
+        <li>Comment gérer les modèles avec licences différentes et restrictions d'usage ?</li>
+        <li>Comment mesurer et répartir le coût électrique, le matériel, le réseau et la maintenance ?</li>
+        <li>Comment traiter les nœuds intermittents et les contributions GPU domestiques ?</li>
+        <li>Quel mécanisme de quotas protège la capacité sans pénaliser les petits collectifs ?</li>
+        <li>Quel modèle de menace et quel audit sont nécessaires avant une ouverture publique ?</li>
+      </ol>
+    </section>
+    <section id="hors-perimetre">
+      <h2>Hors périmètre du premier prototype</h2>
+      <ul>
+        <li>Entraînement distribué de modèles.</li>
+        <li>Génération d'images, audio ou vidéo.</li>
+        <li>Garantie de disponibilité 24/7.</li>
+        <li>Promesse de performances équivalentes aux grands services commerciaux.</li>
+        <li>Hébergement de données sensibles sans audit et cadre contractuel.</li>
+      </ul>
+    </section>
+    <div class="docs-footer">Contenu sous licence CC BY-SA 4.0 — voir <a href="licence-docs.html">Licence docs</a></div>
+  </div>
+  <a class="docs-back" href="../index.html">← Retour au site</a>
+</main>
+<footer><div class="brand"><img src="../logo.svg" alt="Logo IA Commune" width="36" height="36"><span>IA Commune</span></div><p>Un projet de commun numérique en construction. Nom de travail, identité et règles de décision à valider collectivement.</p><div class="footer-links"><a href="manifeste.html">Manifeste</a><a href="architecture.html">Architecture</a><a href="financement.html">Financement</a><a href="licence.html">Licence</a></div><small>© Collectif IA Commune — contenu sous CC BY-SA 4.0, code sous AGPL-3.0-or-later.</small></footer>
+</body>
+</html>
