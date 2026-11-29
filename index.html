@@ -1,908 +1,103 @@
-<!DOCTYPE html>
-<html lang="eo">
+<!doctype html>
+<html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gitliberty – La kodo apartenas al la homaro</title>
-  <meta name="description" content="Gitliberty estas 100% libera, senpaga kaj nemerkata git-forĝejo. Kodo kaj scio apartenas al la tuta homaro.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;850&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --color-primary: #16a34a;
-      --color-primary-dark-1: #15803d;
-      --color-primary-dark-2: #166534;
-      --color-primary-light-1: #22c55e;
-      --color-primary-light-2: #4ade80;
-      --color-primary-light-3: #86efac;
-      --color-primary-alpha-10: rgba(22, 163, 74, 0.1);
-      --color-primary-alpha-20: rgba(22, 163, 74, 0.2);
-
-      --gl-green: #22c55e;
-      --gl-green-dark: #16a34a;
-      --gl-green-light: #86efac;
-      --gl-green-glow: rgba(34, 197, 94, 0.18);
-      --gl-card-bg: #ffffff;
-      --gl-border: #e2e8f0;
-
-      --color-text: #0f172a;
-      --color-text-light-2: #64748b;
-      --color-box-body: #ffffff;
-      --color-secondary: #e2e8f0;
-      --color-secondary-dark: #cbd5e1;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --gl-card-bg: #1e293b;
-        --gl-border: #334155;
-        --color-text: #f8fafc;
-        --color-text-light-2: #94a3b8;
-        --color-box-body: #0f172a;
-        --color-secondary: #334155;
-        --color-secondary-dark: #475569;
-      }
-      body {
-        background-color: #0f172a !important;
-      }
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      color: var(--color-text);
-      background-color: #f8fafc;
-      line-height: 1.5;
-    }
-
-    /* Navbar Standard Forgejo / Gitliberty */
-    #navbar {
-      height: 60px;
-      background: var(--color-box-body);
-      border-bottom: 1.5px solid rgba(34, 197, 94, 0.2);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 1.5rem;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-    }
-
-    .nav-brand {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      text-decoration: none;
-      color: var(--color-text);
-      font-weight: 800;
-      font-size: 1.25rem;
-      letter-spacing: -0.02em;
-    }
-
-    .nav-brand svg {
-      width: 32px;
-      height: 32px;
-      filter: drop-shadow(0 2px 6px rgba(34, 197, 94, 0.35));
-    }
-
-    .nav-menu {
-      display: flex;
-      align-items: center;
-      gap: 1.2rem;
-      list-style: none;
-    }
-
-    .nav-menu a {
-      color: var(--color-text-light-2);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: color 0.2s ease;
-    }
-
-    .nav-menu a:hover {
-      color: var(--gl-green-dark);
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    /* Page Content */
-    .page-content.home {
-      padding-top: 2rem;
-      padding-bottom: 3.5rem;
-      background-image: 
-        radial-gradient(circle at 5% 15%, rgba(34, 197, 94, 0.1) 0%, transparent 35%),
-        radial-gradient(circle at 95% 45%, rgba(34, 197, 94, 0.08) 0%, transparent 35%),
-        radial-gradient(circle at 50% 90%, rgba(15, 23, 42, 0.04) 0%, transparent 40%),
-        radial-gradient(rgba(34, 197, 94, 0.07) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
-      min-height: calc(100vh - 60px);
-    }
-
-    .gl-wrapper {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    /* Grand Hero Pleine Largeur */
-    .gl-hero {
-      background: var(--gl-card-bg);
-      border: 1px solid var(--gl-border);
-      border-radius: 20px;
-      padding: 2.5rem 3.5rem;
-      margin-bottom: 2rem;
-      display: flex;
-      align-items: center;
-      gap: 3.5rem;
-      box-shadow: 0 8px 30px -6px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(34, 197, 94, 0.15);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .gl-hero::before {
-      content: '';
-      position: absolute;
-      top: -80px;
-      right: -80px;
-      width: 320px;
-      height: 320px;
-      background: radial-gradient(circle, rgba(34, 197, 94, 0.18) 0%, rgba(34, 197, 94, 0) 70%);
-      pointer-events: none;
-    }
-
-    .gl-hero::after {
-      content: '';
-      position: absolute;
-      bottom: -60px;
-      left: 20%;
-      width: 220px;
-      height: 220px;
-      background: radial-gradient(circle, rgba(34, 197, 94, 0.08) 0%, rgba(34, 197, 94, 0) 70%);
-      pointer-events: none;
-    }
-
-    @media (max-width: 920px) {
-      .gl-hero {
-        flex-direction: column;
-        text-align: center;
-        padding: 2rem 1.5rem;
-        gap: 1.75rem;
-      }
-    }
-
-    .gl-hero-logo {
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .gl-hero-logo::after {
-      content: '';
-      position: absolute;
-      width: 140px;
-      height: 140px;
-      background: radial-gradient(circle, rgba(34, 197, 94, 0.25) 0%, transparent 70%);
-      z-index: 0;
-    }
-
-    .gl-hero-logo svg {
-      width: 165px;
-      height: 165px;
-      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.14));
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-      position: relative;
-      z-index: 1;
-    }
-
-    .gl-hero-logo svg:hover {
-      transform: scale(1.08) rotate(-3deg);
-    }
-
-    .gl-hero-body {
-      flex: 1;
-      min-width: 0;
-      position: relative;
-      z-index: 1;
-    }
-
-    .gl-badge-row {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    @media (max-width: 920px) {
-      .gl-badge-row {
-        justify-content: center;
-      }
-    }
-
-    .gl-title {
-      font-size: 3.1rem;
-      font-weight: 850;
-      letter-spacing: -0.04em;
-      margin: 0;
-      color: var(--color-text);
-      line-height: 1.1;
-    }
-
-    .gl-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.85rem;
-      font-weight: 750;
-      padding: 0.4rem 0.95rem;
-      border-radius: 9999px;
-      background: rgba(34, 197, 94, 0.15);
-      color: #15803d;
-      border: 1px solid rgba(34, 197, 94, 0.38);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      box-shadow: 0 2px 6px rgba(34, 197, 94, 0.15);
-    }
-
-    .gl-subtitle {
-      font-size: 1.25rem;
-      color: var(--color-text-light-2);
-      margin: 0 0 1.75rem 0;
-      line-height: 1.6;
-      max-width: 900px;
-    }
-
-    .gl-actions {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    @media (max-width: 920px) {
-      .gl-actions {
-        justify-content: center;
-      }
-    }
-
-    .gl-btn-primary {
-      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 1.1rem;
-      padding: 0.85rem 1.85rem;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      border: none;
-      text-decoration: none;
-      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.45);
-      transition: all 0.22s ease;
-    }
-
-    .gl-btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(34, 197, 94, 0.55);
-      color: #ffffff;
-    }
-
-    .gl-btn-secondary {
-      background: var(--gl-card-bg);
-      color: var(--color-text);
-      border: 1.5px solid var(--color-secondary-dark);
-      font-weight: 700;
-      font-size: 1.1rem;
-      padding: 0.85rem 1.85rem;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      text-decoration: none;
-      transition: all 0.22s ease;
-    }
-
-    .gl-btn-secondary:hover {
-      border-color: #22c55e;
-      color: #16a34a;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
-    }
-
-    /* Ruban de Statistiques & Engagements */
-    .gl-stats-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.25rem;
-      margin-bottom: 2rem;
-    }
-
-    @media (max-width: 900px) {
-      .gl-stats-bar {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 500px) {
-      .gl-stats-bar {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .gl-stat-pill {
-      background: var(--gl-card-bg);
-      border: 1px solid var(--gl-border);
-      border-radius: 12px;
-      padding: 1rem 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
-      transition: all 0.2s ease;
-    }
-
-    .gl-stat-pill:hover {
-      border-color: rgba(34, 197, 94, 0.4);
-      transform: translateY(-2px);
-    }
-
-    .gl-stat-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: rgba(34, 197, 94, 0.12);
-      color: #16a34a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .gl-stat-content h4 {
-      font-size: 1.02rem;
-      font-weight: 750;
-      margin: 0;
-      color: var(--color-text);
-    }
-
-    .gl-stat-content p {
-      font-size: 0.84rem;
-      color: var(--color-text-light-2);
-      margin: 0;
-    }
-
-    /* Grille de Cartes Élargie (3 Colonnes) */
-    .gl-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      margin-bottom: 2rem;
-    }
-
-    @media (max-width: 1024px) {
-      .gl-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 640px) {
-      .gl-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .gl-card {
-      background: var(--gl-card-bg);
-      border: 1px solid var(--gl-border);
-      border-radius: 16px;
-      padding: 1.75rem 1.85rem;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      position: relative;
-    }
-
-    .gl-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(34, 197, 94, 0.6);
-      box-shadow: 0 12px 28px -4px rgba(34, 197, 94, 0.2), 0 6px 14px -2px rgba(0, 0, 0, 0.06);
-    }
-
-    .gl-card-top {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .gl-icon-box {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: rgba(34, 197, 94, 0.14);
-      color: #16a34a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: all 0.25s ease;
-    }
-
-    .gl-card:hover .gl-icon-box {
-      background: #22c55e;
-      color: #ffffff;
-      transform: scale(1.1) rotate(3deg);
-    }
-
-    .gl-card-title {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--color-text);
-      margin: 0;
-      line-height: 1.25;
-    }
-
-    .gl-card-desc {
-      font-size: 1.02rem;
-      color: var(--color-text-light-2);
-      line-height: 1.6;
-      margin: 0;
-    }
-
-    /* Bannière Inférieure Pleine Largeur */
-    .gl-banner {
-      background: linear-gradient(135deg, rgba(34, 197, 94, 0.12) 0%, rgba(34, 197, 94, 0.03) 100%);
-      border: 1.5px dashed rgba(34, 197, 94, 0.45);
-      border-radius: 16px;
-      padding: 1.5rem 2.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-      box-shadow: 0 4px 15px rgba(34, 197, 94, 0.06);
-    }
-
-    .gl-banner-text {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--color-text);
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .gl-banner-links {
-      display: flex;
-      gap: 1.75rem;
-      font-size: 1.05rem;
-      flex-wrap: wrap;
-    }
-
-    .gl-banner-links a {
-      color: #16a34a;
-      font-weight: 750;
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    .gl-banner-links a:hover {
-      color: #15803d;
-      text-decoration: underline;
-    }
-
-    /* Footer Professionnel Multi-Colonnes */
-    .gl-pro-footer {
-      background: var(--color-box-body);
-      border-top: 1px solid var(--color-secondary);
-      margin-top: 3.5rem;
-      padding-top: 3.5rem;
-      padding-bottom: 2rem;
-      width: 100%;
-    }
-
-    .gl-footer-container {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    .gl-footer-columns {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr 1fr 1fr;
-      gap: 3rem;
-      padding-bottom: 2.5rem;
-      border-bottom: 1px solid var(--color-secondary);
-    }
-
-    @media (max-width: 1024px) {
-      .gl-footer-columns {
-        grid-template-columns: 1fr 1fr;
-        gap: 2rem;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .gl-footer-columns {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-    }
-
-    .gl-footer-brand {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .gl-footer-brand-header {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      text-decoration: none;
-    }
-
-    .gl-footer-brand-header span {
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: var(--color-text);
-    }
-
-    .gl-footer-brand p {
-      font-size: 0.95rem;
-      line-height: 1.6;
-      color: var(--color-text-light-2);
-      margin: 0;
-      max-width: 360px;
-    }
-
-    .gl-footer-brand-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #16a34a;
-      background: rgba(34, 197, 94, 0.1);
-      padding: 0.35rem 0.75rem;
-      border-radius: 9999px;
-      width: fit-content;
-    }
-
-    .gl-footer-col h4 {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--color-text);
-      margin: 0 0 1.25rem 0;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .gl-footer-col ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .gl-footer-col ul li a {
-      font-size: 0.95rem;
-      color: var(--color-text-light-2);
-      text-decoration: none;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .gl-footer-col ul li a:hover {
-      color: #16a34a;
-      transform: translateX(3px);
-    }
-
-    .gl-footer-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 1.75rem;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-    }
-
-    .gl-footer-copy {
-      font-size: 0.92rem;
-      color: var(--color-text-light-2);
-    }
-
-    .gl-footer-copy a {
-      color: inherit;
-      font-weight: 600;
-      text-decoration: underline;
-    }
-
-    .gl-footer-copy a:hover {
-      color: #16a34a;
-    }
-
-    .octicon {
-      display: inline-block;
-      vertical-align: text-bottom;
-      fill: currentColor;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="IA Commune : projet européen de mutualisation de capacités de calcul pour des modèles de langage libres dédiés au développement logiciel.">
+  <meta name="theme-color" content="#1a1511">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <title>IA Commune — mutualiser le calcul, reprendre la maîtrise</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <!-- Standard Navigation Bar -->
-  <nav id="navbar">
-    <div class="nav-left">
-      <a href="https://gitliberty.unionlibertaireanarchiste.org" class="nav-brand">
-        <img src="logo.svg" onerror="this.src='https://gitliberty.unionlibertaireanarchiste.org/assets/img/logo.svg'" alt="Gitliberty" width="34" height="34" style="object-fit: contain;">
-        <span>Gitliberty</span>
-      </a>
-      <ul class="nav-menu">
-        <li><a href="https://gitliberty.unionlibertaireanarchiste.org/explore/repos">Esplori</a></li>
-        <li><a href="https://codeberg.org/Gitliberty/Gitliberty" target="_blank">Fontkodo</a></li>
-        <li><a href="https://gitliberty.unionlibertaireanarchiste.org/manifesto">Manifesto</a></li>
-        <li><a href="https://unionlibertaireanarchiste.org" target="_blank">RevLibertaire / ULA</a></li>
-      </ul>
+<header class="topbar">
+  <a class="brand" href="#accueil"><img src="logo.svg" alt="Logo IA Commune" width="36" height="36"><span>IA Commune</span></a>
+  <nav><a href="#vision">Vision</a><a href="#fonctionnement">Fonctionnement</a><a href="#feuille-de-route">Feuille de route</a><a href="#financement">Financement</a><a href="#participer">Participer</a><a class="nav-cta" href="#participer">Contribuer</a></nav>
+</header>
+<main>
+<section class="hero" id="accueil">
+  <div class="eyebrow">PROJET OUVERT · EUROPE · LOGICIEL LIBRE</div>
+  <h1>Le calcul IA doit pouvoir être <em>mis en commun.</em></h1>
+  <p class="lead">Construire une infrastructure fédérée, indépendante et autogérée pour rendre les modèles de langage de programmation accessibles aux développeurs, associations et collectifs.</p>
+  <div class="actions"><a class="button primary" href="#participer">Rejoindre la réflexion</a><a class="button secondary" href="docs/manifeste.html">Lire le manifeste</a></div>
+  <div class="hero-note"><span class="dot"></span> Projet en phase de conception — aucune infrastructure de production n'est encore disponible.</div>
+</section>
+<section class="stats" aria-label="Engagements">
+  <div><strong>100 %</strong><span>logiciels libres visés</span></div>
+  <div><strong>Fédéré</strong><span>des nœuds indépendants</span></div>
+  <div><strong>Code</strong><span>priorité aux usages logiciels</span></div>
+  <div><strong>Collectif</strong><span>autogestion partagée</span></div>
+</section>
+<section class="section" id="vision">
+  <div class="section-kicker">01 — LE CONSTAT</div>
+  <h2>Ne plus dépendre uniquement des plateformes commerciales.</h2>
+  <div class="two-col">
+    <p>Les capacités de calcul nécessaires aux grands modèles sont concentrées entre les mains d'un petit nombre d'acteurs. Les abonnements et tarifs à l'usage peuvent exclure les petites associations, les développeurs indépendants et les projets d'intérêt collectif.</p>
+    <p>IA Commune veut expérimenter une autre voie : réunir des capacités de calcul indépendantes, documenter les coûts, répartir équitablement les ressources et permettre à chacun de choisir les modèles réellement adaptés à ses besoins.</p>
+  </div>
+  <div class="callout"><strong>Un projet consacré aux LLM.</strong> Les premiers usages concernent l'assistance au code, la compréhension de bases de code, les tests, la documentation, les scripts et l'administration système. La génération d'images n'est pas dans le périmètre.</div>
+</section>
+<section class="section dark" id="fonctionnement">
+  <div class="section-kicker">02 — L'ARCHITECTURE</div>
+  <h2>Une fédération de machines, une interface commune.</h2>
+  <p class="section-intro">Chaque hébergeur conserve la maîtrise de son matériel. Une couche logicielle commune annonce les capacités disponibles, applique les règles collectives et route les requêtes vers les nœuds adaptés.</p>
+  <div class="architecture">
+    <div class="arch-box"><span>UTILISATEURS & OUTILS</span><strong>OpenCode · IDE · API</strong><small>Clés d'accès, quotas et choix du modèle</small></div>
+    <div class="arrow">↓</div>
+    <div class="arch-box accent"><span>PASSERELLE FÉDÉRÉE</span><strong>API compatible OpenAI</strong><small>Routage · authentification · mesure · limites</small></div>
+    <div class="arrow">↓</div>
+    <div class="nodes">
+      <div class="node"><span>NOEUD A</span><strong>Association</strong><small>GPU · vLLM / llama.cpp</small></div>
+      <div class="node"><span>NOEUD B</span><strong>Hébergeur indépendant</strong><small>GPU · moteur d'inférence</small></div>
+      <div class="node"><span>NOEUD C</span><strong>Contributeur</strong><small>Machine volontaire</small></div>
     </div>
-    <div class="nav-right">
-      <a class="gl-btn-secondary" style="font-size: 0.9rem; padding: 0.5rem 1.1rem; border-radius: 8px;" href="https://gitliberty.unionlibertaireanarchiste.org/user/login">
-        Saluti
-      </a>
-      <a class="gl-btn-primary" style="font-size: 0.9rem; padding: 0.5rem 1.1rem; border-radius: 8px;" href="https://gitliberty.unionlibertaireanarchiste.org/user/sign_up">
-        Registriĝi
-      </a>
+  </div>
+  <p class="small-muted">Schéma conceptuel. Les composants et protocoles seront sélectionnés après un prototype et une évaluation de sécurité. Les licences des poids de chaque modèle seront vérifiées séparément.</p>
+</section>
+<section class="section" id="principes">
+  <div class="section-kicker">03 — NOS GARANTIES À CONSTRUIRE</div>
+  <h2>Des engagements vérifiables, pas des slogans.</h2>
+  <div class="cards">
+    <article><span class="card-no">A</span><h3>Autonomie des hébergeurs</h3><p>Chaque nœud peut rejoindre ou quitter le réseau selon des règles publiées, sans dépossession de son matériel.</p></article>
+    <article><span class="card-no">B</span><h3>Vie privée</h3><p>Pas d'entraînement sur les prompts par défaut. Minimisation des journaux, durée de conservation définie et documentation des flux.</p></article>
+    <article><span class="card-no">C</span><h3>Transparence</h3><p>Coûts, disponibilité, quotas, incidents, versions et critères de sélection des modèles documentés.</p></article>
+    <article><span class="card-no">D</span><h3>Accès équitable</h3><p>Gratuité ciblée pour les associations, contribution adaptée pour les autres, et priorité aux usages collectifs selon les capacités réelles.</p></article>
+    <article><span class="card-no">E</span><h3>Logiciels libres</h3><p>Code source auditable, documentation ouverte, formats interopérables et possibilité d'auto-hébergement.</p></article>
+    <article><span class="card-no">F</span><h3>Autogestion</h3><p>Règles de décision élaborées et révisées collectivement, prévention de la captation du projet et publication des décisions.</p></article>
+  </div>
+</section>
+<section class="section tinted" id="feuille-de-route">
+  <div class="section-kicker">04 — FEUILLE DE ROUTE</div>
+  <h2>Avancer par preuves, pas par promesses.</h2>
+  <div class="timeline">
+    <div data-step="0"><b>Étape 0</b><h3>Constituer le collectif</h3><p>Identifier les personnes, hébergeurs, besoins, contraintes juridiques et règles de décision.</p><span>Livrable : charte de travail et étude de besoins.</span></div>
+    <div data-step="1"><b>Étape 1</b><h3>Prototype logiciel</h3><p>Développer une passerelle API, un registre de nœuds et un premier mécanisme de routage sur des machines de test.</p><span>Livrable : démonstrateur reproductible.</span></div>
+    <div data-step="2"><b>Étape 2</b><h3>Pilote limité</h3><p>Tester quelques modèles de code, mesurer les coûts, la latence, la disponibilité, la sécurité et la qualité.</p><span>Livrable : rapport public et audit initial.</span></div>
+    <div data-step="3"><b>Étape 3</b><h3>Ouverture européenne</h3><p>Accueillir de nouveaux hébergeurs, établir les accords, publier les règles d'accès et stabiliser le financement.</p><span>Livrable : service pilote documenté.</span></div>
+  </div>
+</section>
+<section class="section" id="financement">
+  <div class="section-kicker">05 — FINANCEMENT</div>
+  <h2>Proposer un financement au projet.</h2>
+  <p class="section-intro">Le projet ne lance aucune collecte avant la mise en place d'un cadre juridique et administratif adapté. Mais il est possible de <strong>proposer</strong> un financement, un mécénat ou des moyens matériels, et la proposition sera étudiée en toute transparence.</p>
+  <div class="funding-grid">
+    <div class="funding-ways">
+      <div class="funding-card"><h3>Subventions et appels européens</h3><p>Un financeur public, une fondation ou un programme (type Horizon Europe) peut être proposé en indiquant l'appel concerné et le périmètre éligible. Chaque candidature est évaluée ligne par ligne, sans jamais maquiller l'objet du projet.</p></div>
+      <div class="funding-card"><h3>Mécénat technique ou matériel</h3><p>Machines, GPU, temps d'hébergement ou d'ingénierie apportés en nature, encadrés par des accords transparents publiés au collectif.</p></div>
+      <div class="funding-card"><h3>Dons et cotisations</h3><p>À recevoir uniquement par une structure juridique capable de les percevoir légalement (association déclarée, portage par un partenaire, ou autre structure adaptée).</p></div>
     </div>
-  </nav>
-
-  <!-- Page Content -->
-  <main class="page-content home">
-    <div class="gl-wrapper">
-
-      <!-- Grand Hero Section Pleine Largeur -->
-      <section class="gl-hero">
-        <div class="gl-hero-logo">
-          <img src="logo.svg" onerror="this.src='https://gitliberty.unionlibertaireanarchiste.org/assets/img/logo.svg'" alt="Gitliberty" width="165" height="165" style="object-fit: contain;">
-        </div>
-        <div class="gl-hero-body">
-          <div class="gl-badge-row">
-            <h1 class="gl-title">Gitliberty</h1>
-            <span class="gl-pill">
-              <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" class="octicon"><path d="M7.53 1.282a.5.5 0 0 1 .94 0l1.19 3.407a4.5 4.5 0 0 0 2.65 2.651l3.408 1.19a.5.5 0 0 1 0 .94l-3.408 1.19a4.5 4.5 0 0 0-2.65 2.651l-1.19 3.408a.5.5 0 0 1-.94 0l-1.19-3.408a4.5 4.5 0 0 0-2.651-2.65l-3.407-1.191a.5.5 0 0 1 0-.94l3.407-1.19a4.5 4.5 0 0 0 2.651-2.65l1.19-3.408Z"></path></svg>
-              100% Libera &amp; Senpaga
-            </span>
-          </div>
-          <p class="gl-subtitle">
-            Kodo kaj scio estas neforviŝeblaj komunaj havaĵoj de la homaro. Kunlabora, senpaga, neprofitcela forĝejo subtenata de <strong>RevLibertaire</strong> kaj la <strong>Union Libertaire Anarchiste</strong>.
-          </p>
-          <div class="gl-actions">
-            <a class="gl-btn-primary" href="https://gitliberty.unionlibertaireanarchiste.org/user/sign_up">
-              <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" class="octicon"><path d="M3.75 3a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5ZM2 5.25a1.75 1.75 0 1 1 3.5 0 1.75 1.75 0 0 1-3.5 0ZM6.75 8a.75.75 0 0 1 .75.75v1.5h1.5a.75.75 0 0 1 0 1.5h-1.5v1.5a.75.75 0 0 1-1.5 0v-1.5h-1.5a.75.75 0 0 1 0-1.5h1.5v-1.5A.75.75 0 0 1 6.75 8Zm-5.5 4A2.25 2.25 0 0 0-.5 14.25v.75a.75.75 0 0 0 .75.75h7a.75.75 0 0 0 .75-.75v-.75A2.25 2.25 0 0 0 5.75 12ZM1 14.25a.75.75 0 0 1 .75-.75h4a.75.75 0 0 1 .75.75v.25H1v-.25Z"></path></svg>
-              Registriĝi
-            </a>
-            <a class="gl-btn-secondary" href="https://gitliberty.unionlibertaireanarchiste.org/user/login">
-              <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" class="octicon"><path d="M2 2.75C2 1.784 2.784 1 3.75 1h2.5a.75.75 0 0 1 0 1.5h-2.5a.25.25 0 0 0-.25.25v10.5c0 .138.112.25.25.25h2.5a.75.75 0 0 1 0 1.5h-2.5A1.75 1.75 0 0 1 2 13.25Zm6.56 4.22 1.97-1.97a.749.749 0 0 1 1.275.326.749.749 0 0 1-.215.734L9.81 7.82h4.44a.75.75 0 0 1 0 1.5H9.81l1.78 1.78a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L8.56 8.97a.75.75 0 0 1 0-1.06Z"></path></svg>
-              Saluti
-            </a>
-            <a class="gl-btn-secondary" href="https://gitliberty.unionlibertaireanarchiste.org/explore/repos">
-              <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" class="octicon"><path d="M8.337 1.282a.75.75 0 0 0-.674 0L1.44 4.542A.75.75 0 0 0 1 5.215v5.57a.75.75 0 0 0 .44.673l6.223 3.26a.75.75 0 0 0 .674 0l6.223-3.26a.75.75 0 0 0 .44-.673V5.215a.75.75 0 0 0-.44-.673L8.337 1.282ZM8 2.593l5.05 2.646L8 7.886 2.95 5.239 8 2.593Zm-5.5 3.99 4.75 2.489v5.335L2.5 11.918V6.583Zm6.25 7.824V9.072l4.75-2.49v5.336l-4.75 2.489Z"></path></svg>
-              Esplori
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4 Piliers & Engagements Clés -->
-      <section class="gl-stats-bar">
-        <div class="gl-stat-pill">
-          <div class="gl-stat-icon">
-            <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" class="octicon"><path d="M4.72 3.22a.75.75 0 0 1 1.06 1.06L2.06 8l3.72 3.72a.75.75 0 1 1-1.06 1.06L.47 8.53a.75.75 0 0 1 0-1.06l4.25-4.25Zm6.56 0a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L14.94 8l-3.72-3.72a.75.75 0 0 1 0-1.06Z"></path></svg>
-          </div>
-          <div class="gl-stat-content">
-            <h4>100% Libera Programaro</h4>
-            <p>Malferma kodo &amp; plene kontrolebla</p>
-          </div>
-        </div>
-
-        <div class="gl-stat-pill">
-          <div class="gl-stat-icon">
-            <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" class="octicon"><path d="m8 14.25.345.666a.75.75 0 0 1-.69 0l-.008-.004-.018-.01a7.152 7.152 0 0 1-.31-.17 22.055 22.055 0 0 1-3.434-2.414C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.75 1a5.002 5.002 0 0 1 3.25 1.184A5.002 5.002 0 0 1 11.25 1C13.914 1 16 2.836 16 5.5c0 2.85-2.045 5.231-3.885 6.818a22.075 22.075 0 0 1-3.762 2.594Z"></path></svg>
-          </div>
-          <div class="gl-stat-content">
-            <h4>0€ Senpaga por Ĉiam</h4>
-            <p>Ne-komerca komuna bono</p>
-          </div>
-        </div>
-
-        <div class="gl-stat-pill">
-          <div class="gl-stat-icon">
-            <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" class="octicon"><path d="M7.467.133a1.748 1.748 0 0 1 1.066 0l5.25 1.68A1.75 1.75 0 0 1 15 3.48V7c0 1.566-.32 3.182-1.303 4.682-.983 1.498-2.585 2.813-5.032 3.855a1.697 1.697 0 0 1-1.33 0c-2.447-1.042-4.049-2.357-5.032-3.855C1.32 10.182 1 8.566 1 7V3.48a1.75 1.75 0 0 1 1.217-1.667l5.25-1.68Z"></path></svg>
-          </div>
-          <div class="gl-stat-content">
-            <h4>0 Spionado &amp; Spurado</h4>
-            <p>Privateco &amp; anonimeco respektataj</p>
-          </div>
-        </div>
-
-        <div class="gl-stat-pill">
-          <div class="gl-stat-icon">
-            <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" class="octicon"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v12.5A1.75 1.75 0 0 1 14.25 16H1.75A1.75 1.75 0 0 1 0 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V1.75a.25.25 0 0 0-.25-.25ZM4 3.75a.75.75 0 0 1 .75-.75h6.5a.75.75 0 0 1 0 1.5h-6.5A.75.75 0 0 1 4 3.75Zm0 4a.75.75 0 0 1 .75-.75h6.5a.75.75 0 0 1 0 1.5h-6.5A.75.75 0 0 1 4 7.75Zm0 4a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 0 1.5h-3.5a.75.75 0 0 1-.75-.75Z"></path></svg>
-          </div>
-          <div class="gl-stat-content">
-            <h4>CI/CD &amp; Registroj</h4>
-            <p>Duktoj &amp; OCI-ujoj</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6 Grandes Cartes de Valeurs -->
-      <section class="gl-grid">
-        <div class="gl-card">
-          <div class="gl-card-top">
-            <div class="gl-icon-box">
-              <svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" class="octicon"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM5.78 8.75a9.64 9.64 0 0 0 1.363 4.177c.255.426.542.832.857 1.215.26-.318.508-.667.742-1.041.516-.826.93-1.84 1.182-2.951H5.78Zm4.46-1.5a9.64 9.64 0 0 0-.244-1.75H6.004A9.64 9.64 0 0 0 5.76 7.25h4.48ZM9.924 5.75a9.64 9.64 0 0 0-1.363-4.177c-.255-.426-.542-.832-.857-1.215-.26.318-.508.667-.742 1.041-.516.826-.93 1.84-1.182 2.951h4.144Z"></path></svg>
-            </div>
-            <h3 class="gl-card-title">Kodo Apartenas al la Homaro</h3>
-          </div>
-          <p class="gl-card-desc">
-            Scio, algoritmoj kaj programaroj estas universala kolektiva heredaĵo. Ni kategorie rifuzas privatan kaj komercan alpropriĝon.
-          </p>
-        </div>
-
-        <div class="gl-card">
-          <div class="gl-card-top">
-            <div class="gl-icon-box">
-              <svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" class="octicon"><path d="m8 14.25.345.666a.75.75 0 0 1-.69 0l-.008-.004-.018-.01a7.152 7.152 0 0 1-.31-.17 22.055 22.055 0 0 1-3.434-2.414C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.75 1a5.002 5.002 0 0 1 3.25 1.184A5.002 5.002 0 0 1 11.25 1C13.914 1 16 2.836 16 5.5c0 2.85-2.045 5.231-3.885 6.818a22.075 22.075 0 0 1-3.762 2.594Z"></path></svg>
-            </div>
-            <h3 class="gl-card-title">Neprofitcela &amp; Ne-Komerca</h3>
-          </div>
-          <p class="gl-card-desc">
-            100% ne-komerca: neniuj pagitaj niveloj, nula reklamado, neniu monigado aŭ ekspluatado de viaj datumoj.
-          </p>
-        </div>
-
-        <div class="gl-card">
-          <div class="gl-card-top">
-            <div class="gl-icon-box">
-              <svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" class="octicon"><path d="M7.467.133a1.748 1.748 0 0 1 1.066 0l5.25 1.68A1.75 1.75 0 0 1 15 3.48V7c0 1.566-.32 3.182-1.303 4.682-.983 1.498-2.585 2.813-5.032 3.855a1.697 1.697 0 0 1-1.33 0c-2.447-1.042-4.049-2.357-5.032-3.855C1.32 10.182 1 8.566 1 7V3.48a1.75 1.75 0 0 1 1.217-1.667l5.25-1.68Zm-.617 1.415a.25.25 0 0 0-.153 0L1.447 3.228a.25.25 0 0 0-.174.238V7c0 1.268.26 2.57 1.077 3.815.807 1.23 2.15 2.344 4.29 3.267a.25.25 0 0 0 .193 0c2.14-.923 3.483-2.037 4.29-3.267C12.11 9.57 12.37 8.268 12.37 7V3.466a.25.25 0 0 0-.174-.238L6.947 1.548Z"></path></svg>
-            </div>
-            <h3 class="gl-card-title">Privateco &amp; Anonimeco Unue</h3>
-          </div>
-          <p class="gl-card-desc">
-            Nula spurado, protektitaj datumoj, retpoŝtoj kaŝitaj defaŭlte kaj forta ĉifrado por ĉiuj viaj agadoj.
-          </p>
-        </div>
-
-        <div class="gl-card">
-          <div class="gl-card-top">
-            <div class="gl-icon-box">
-              <svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" class="octicon"><path d="M6 0a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v2a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2h2a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2a2 2 0 0 0-2-2H6Zm0 1.5h4a.5.5 0 0 1 .5.5v2H5.5V2a.5.5 0 0 1 .5-.5ZM1.5 6a.5.5 0 0 1 .5-.5h2v5H2a.5.5 0 0 1-.5-.5V6Zm4 0h5v5h-5V6Zm6.5 0h2a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-.5.5h-2V6ZM6 14.5a.5.5 0 0 1-.5-.5v-2h5v2a.5.5 0 0 1-.5.5H6Z"></path></svg>
-            </div>
-            <h3 class="gl-card-title">Rapida &amp; Cifereca Modereco</h3>
-          </div>
-          <p class="gl-card-desc">
-            Malpeza, energi-efika fasado optimumigita por maksimuma rapido sen nenecesa pezo.
-          </p>
-        </div>
-
-        <div class="gl-card">
-          <div class="gl-card-top">
-            <div class="gl-icon-box">
-              <svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" class="octicon"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v12.5A1.75 1.75 0 0 1 14.25 16H1.75A1.75 1.75 0 0 1 0 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V1.75a.25.25 0 0 0-.25-.25ZM4 3.75a.75.75 0 0 1 .75-.75h6.5a.75.75 0 0 1 0 1.5h-6.5A.75.75 0 0 1 4 3.75Zm0 4a.75.75 0 0 1 .75-.75h6.5a.75.75 0 0 1 0 1.5h-6.5A.75.75 0 0 1 4 7.75Zm0 4a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 0 1.5h-3.5a.75.75 0 0 1-.75-.75Z"></path></svg>
-            </div>
-            <h3 class="gl-card-title">Kompleta CI/CD &amp; Registroj</h3>
-          </div>
-          <p class="gl-card-desc">
-            Aŭtomatigitaj agoj sen artefaritaj limoj, Docker/OCI-registroj, pakaĵadministriloj (npm, PyPI, Cargo), vikioj kaj kodrevizioj.
-          </p>
-        </div>
-
-        <div class="gl-card">
-          <div class="gl-card-top">
-            <div class="gl-icon-box">
-              <svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" class="octicon"><path d="M2 5.5a3.5 3.5 0 1 1 5.898 2.549 5.508 5.508 0 0 1 3.034 4.084.75.75 0 1 1-1.482.235 4 4 0 0 0-7.9 0 .75.75 0 0 1-1.482-.236A5.507 5.507 0 0 1 3.102 8.05 3.493 3.493 0 0 1 2 5.5ZM11 4a3.001 3.001 0 0 1 2.22 5.018 5.01 5.01 0 0 1 2.56 3.012.75.75 0 0 1-1.492.35 3.514 3.514 0 0 0-2.315-2.22.75.75 0 0 1-.414-.959.75.75 0 0 1 .959-.413A1.5 1.5 0 1 0 11 5.5a.75.75 0 0 1-.75-.75A3 3 0 0 1 11 4ZM5.5 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"></path></svg>
-            </div>
-            <h3 class="gl-card-title">Reciproka Helpo &amp; Aŭtonomeco</h3>
-          </div>
-          <p class="gl-card-desc">
-            Solidara kaj memmastrumata spaco subtenata de RevLibertaire por teknologia emancipiĝo kaj libera kundivido.
-          </p>
-        </div>
-      </section>
-
-      <!-- Bannière Inférieure -->
-      <section class="gl-banner">
-        <div class="gl-banner-text">
-          <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" class="octicon"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>
-          Etika, libera kaj memmastrumata forĝejo kreita por ĉiuj.
-        </div>
-        <div class="gl-banner-links">
-          <a href="https://gitliberty.unionlibertaireanarchiste.org/manifesto">Legu nian Manifeston &rarr;</a>
-          <a href="https://gitliberty.unionlibertaireanarchiste.org/privacy">Privateco (GDPR)</a>
-          <a href="https://gitliberty.unionlibertaireanarchiste.org/tos">Uzkondiĉoj</a>
-          <a href="https://gitliberty.unionlibertaireanarchiste.org/conduct">Kodo de Konduto</a>
-        </div>
-      </section>
-
-    </div>
-  </main>
-
-  <!-- Multi-Column Professional Footer -->
-  <footer class="gl-pro-footer">
-    <div class="gl-footer-container">
-      <div class="gl-footer-columns">
-        <div class="gl-footer-brand">
-          <a href="https://gitliberty.unionlibertaireanarchiste.org" class="gl-footer-brand-header">
-            <img src="logo.svg" onerror="this.src='https://gitliberty.unionlibertaireanarchiste.org/assets/img/logo.svg'" alt="Gitliberty" width="34" height="34" style="object-fit: contain;">
-            <span>Gitliberty</span>
-          </a>
-          <p>Kodo kaj scio estas neforviŝeblaj komunaj havaĵoj de la homaro. Libera, senpaga kaj ne-komerca programara forĝejo subtenata de <a href="https://unionlibertaireanarchiste.org" target="_blank">RevLibertaire &amp; ULA</a>.</p>
-          <span class="gl-footer-brand-badge">100% FLOSS &amp; Neprofitcela</span>
-        </div>
-
-        <div class="gl-footer-col">
-          <h4>Platformo</h4>
-          <ul>
-            <li><a href="https://gitliberty.unionlibertaireanarchiste.org/explore/repos">Esplori deponejojn</a></li>
-            <li><a href="https://codeberg.org/Gitliberty/Gitliberty" target="_blank">Oficiala Fontkodo</a></li>
-            <li><a href="https://hub.docker.com/r/liberchat/gitliberty" target="_blank">Docker Hub Bildo</a></li>
-            <li><a href="https://gitliberty.unionlibertaireanarchiste.org/api/swagger" target="_blank">REST API (Swagger)</a></li>
-          </ul>
-        </div>
-
-        <div class="gl-footer-col">
-          <h4>Etiko &amp; Kolektivo</h4>
-          <ul>
-            <li><a href="https://unionlibertaireanarchiste.org" target="_blank">RevLibertaire</a></li>
-            <li><a href="https://unionlibertaireanarchiste.org" target="_blank">Union Libertaire Anarchiste</a></li>
-            <li><a href="https://gitliberty.unionlibertaireanarchiste.org/manifesto">Nia Manifesto</a></li>
-            <li><a href="https://gitliberty.unionlibertaireanarchiste.org/conduct">Kodo de Konduto</a></li>
-          </ul>
-        </div>
-
-        <div class="gl-footer-col">
-          <h4>Jura &amp; Kontakto</h4>
-          <ul>
-            <li><a href="https://gitliberty.unionlibertaireanarchiste.org/privacy">Privateco (GDPR)</a></li>
-            <li><a href="https://gitliberty.unionlibertaireanarchiste.org/tos">Uzkondiĉoj &amp; Etika Ĉarto</a></li>
-            <li><a href="https://gitliberty.unionlibertaireanarchiste.org/legal">Jura Avizo</a></li>
-            <li><a href="mailto:contact@unionlibertaireanarchiste.org">contact@unionlibertaireanarchiste.org</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="gl-footer-bottom">
-        <div class="gl-footer-copy">
-          Kodo apartenas al la homaro • Memmastrumata forĝejo subtenata de <a href="https://unionlibertaireanarchiste.org" target="_blank">RevLibertaire &amp; Union Libertaire Anarchiste</a>.
-        </div>
-      </div>
-    </div>
-  </footer>
-
-</body>
-</html>
+    <div class="contact-panel"><h3>Faire une proposition</h3><p>Le dépôt public et ses discussions servent de point de coordination : décrivez le type de financement proposé, les conditions et les montants envisagés. La proposition sera discutée collectivement et les règles d'attribution publiées.</p><a class="button primary" href="docs/financement.html">Lire la stratégie de financement</a><p class="small-muted">Règles de transparence : publication des financeurs, montants, conditions et dépenses. Aucun montant ne doit être annoncé comme acquis avant notification officielle.</p></div>
+  </div>
+</section>
+<section class="section" id="participer">
+  <div class="section-kicker">06 — APPEL À CONTRIBUTIONS</div>
+  <h2>Le projet ne se construira pas seul.</h2>
+  <p class="section-intro">Nous cherchons des personnes et organisations prêtes à contribuer à l'étude et au prototype, sans présumer de leur engagement ni collecter de fonds avant la mise en place d'un cadre adapté.</p>
+  <div class="participate-grid">
+    <div><h3>Compétences recherchées</h3><ul><li>Développement backend et API</li><li>GPU, Linux et inférence LLM</li><li>Réseaux, sécurité et observabilité</li><li>Protection des données et droit associatif</li><li>Financement européen et gestion de projet</li><li>Hébergement associatif et matériel</li></ul></div>
+    <div class="contact-panel"><h3>Comment contribuer ?</h3><p>Le dépôt public et ses discussions seront le point de coordination initial. Les coordonnées de contact et les canaux collectifs seront ajoutés après validation par les premiers membres.</p><a class="button primary" href="docs/feuille-de-route.html">Consulter la feuille de route</a><a class="button tertiary" href="#financement">Proposer un financement</a><p class="small-muted">Aucun formulaire de don ni collecte financière n'est activé à ce stade.</p></div>
+  </div>
+</section>
+</main>
+<footer><div class="brand"><img src="logo.svg" alt="Logo IA Commune" width="36" height="36"><span>IA Commune</span></div><p>Un projet de commun numérique en construction. Nom de travail, identité et règles de décision à valider collectivement.</p><div class="footer-links"><a href="docs/manifeste.html">Manifeste</a><a href="docs/architecture.html">Architecture</a><a href="docs/financement.html">Financement</a><a href="docs/licence.html">Licence</a></div><small>© Collectif IA Commune — contenu sous CC BY-SA 4.0, code sous AGPL-3.0-or-later.</small></footer>
+</body></html>
