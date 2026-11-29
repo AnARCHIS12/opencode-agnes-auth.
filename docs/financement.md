@@ -68,6 +68,3 @@ Le budget indicatif de 50 000 € présenté séparément est un scénario de ca
 - Distinguer les dons, subventions, cotisations, prestations et contributions en nature.
 - Publier les conflits d'intérêts et les règles d'attribution des ressources.
 
-## Transparence sur l'assistance IA
-
-Ce document de cadrage a été préparé avec l'assistance de ChatGPT. Il ne constitue pas une candidature rédigée par le collectif. La politique NLnet v2.0 interdit l'usage de GenAI pour écrire une candidature et pour produire les artefacts du projet ; les fichiers générés ici ne doivent donc pas être soumis à NLnet ni présentés comme livrables financés par NLnet. Tout autre financeur doit être interrogé sur sa propre politique.

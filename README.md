@@ -35,7 +35,6 @@ Ouvrir `index.html` dans un navigateur ou publier le dépôt avec GitHub Pages.
 - `docs/budget-pilote.html` — budget de travail indicatif
 - `docs/licence.html` — licence du code (AGPL-3.0)
 - `docs/licence-docs.html` — licence de la documentation (CC BY-SA 4.0)
-- `docs/provenance-ia.html` — transparence sur l'IA générative
 
 ## Contribuer
 
@@ -46,12 +45,6 @@ Pour le moment, les contributions se font par propositions documentées dans les
 Le collectif peut exister comme association de fait en France, mais cette forme ne possède pas de personnalité juridique et ne peut pas, en son nom propre, recevoir de dons, percevoir de subventions publiques, posséder du matériel ou signer des contrats. Voir la fiche officielle : https://associations.gouv.fr/lassociation-de-fait-non-declaree
 
 Aucun financement n'est acquis. Aucune candidature n'a été déposée. Les appels à projets doivent être vérifiés individuellement avant toute candidature.
-
-## Transparence sur l'utilisation de l'IA générative
-
-La première version du site et des documents de cadrage de ce dépôt a été rédigée avec l'assistance de ChatGPT le 29 novembre 2026. Elle doit être relue, corrigée et validée par des personnes participantes avant toute publication comme position collective.
-
-**Attention NLnet :** la politique officielle NLnet v2.0 (20 octobre 2026) interdit l'utilisation de l'IA générative pour rédiger une candidature, générer des idées dans une candidature, ou produire les artefacts du projet (code, design, documentation). Ces fichiers ne doivent donc pas être réutilisés tels quels dans une candidature NLnet ni comme livrables d'un projet financé par NLnet. Voir `docs/provenance-ia.html`.
 
 ## Licence
 
