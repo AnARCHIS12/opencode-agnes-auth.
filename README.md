@@ -1,4 +1,4 @@
-# IA Commune — infrastructure européenne mutualisée pour les LLM de programmation
+# IA Commune  infrastructure européenne mutualisée pour les LLM de programmation
 
 > Nom de travail. Projet exploratoire, collectif ouvert, sans personnalité juridique constituée à ce stade.
 
